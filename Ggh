@@ -1,0 +1,31 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+-- วิ่งเร็ว
+local speedOn = false
+local normalSpeed = 16
+local fastSpeed = 32
+
+local function ToggleSpeed()
+	speedOn = not speedOn
+	humanoid.WalkSpeed = speedOn and fastSpeed or normalSpeed
+end
+
+-- หายตัว
+local invisible = false
+
+local function ToggleInvisible()
+	invisible = not invisible
+
+	for _, obj in ipairs(character:GetDescendants()) do
+		if obj:IsA("BasePart") then
+			obj.LocalTransparencyModifier = invisible and 1 or 0
+		end
+	end
+end
+
+-- เรียกใช้งานตัวอย่าง
+ToggleSpeed()       -- เปิด/ปิดวิ่งเร็ว
+ToggleInvisible()   -- เปิด/ปิดหายตัว
